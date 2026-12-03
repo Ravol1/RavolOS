@@ -23,20 +23,27 @@ header_end:
 
 section .text
 _start:
+; ==============================================================================
+; NOTE TO SELF (READ THIS BEFORE YOU GO INSANE):
+; If everything randomly starts to triple-fault:
+; 1. Keep ESP setup FIRST. Do NOT swap stack and GDT initialization on a vibe.
+; 2. Go check what the fuck you did to the GDT descriptors and segment registers!
+; ==============================================================================
+
+
     cli
     mov [multiboot_info], ebx
     mov [multiboot_magic], eax
-
-    call gdt_init
     
     mov esp, _stack_top
     mov ebp, esp
 
-    mov eax, [multiboot_info]
-    push eax
-    mov eax, [multiboot_magic]
-    push eax
+    call gdt_init
+
+    push [multiboot_info]
+    push [multiboot_magic]
     call main
+
     add esp, 8
 
     halt:
