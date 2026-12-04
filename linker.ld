@@ -24,22 +24,21 @@ SECTIONS
         *(.data)
         _data_end = .;
     }
+
+    .stack ALIGN(4K) : {
+        . = ALIGN(4K);
+        _stack_guard = .;
+        . += 4K;
+        _stack_bottom = .;
+        . += 0x4000;
+        _stack_top = .;
+    }
     
     .bss ALIGN(4K) : {
         _bss_start = .;
         *(.bss)
         *(COMMON)
-
         . = ALIGN(4K);
-        _stack_guard = .;
-
-        . += 4K;
-
-        . = ALIGN(16);
-        _stack_bottom = .;
-        . += 0x4000;
-        _stack_top = .;
-
         _bss_end = .;
     }
     _kernel_end = .;
