@@ -51,10 +51,7 @@ typedef enum {
 extern char* mem_pos;
 
 void* malloc(size_t bytes);
-void* memcpy(void* dest, void* src, size_t bytes);
 void free(void* ptr);
-void* realloc(void* data, size_t bytes);
-void* memset(void* ptr, uint8_t value, size_t  count);
 
 
 mem_init_status mem_init();

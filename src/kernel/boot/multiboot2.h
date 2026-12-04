@@ -143,7 +143,7 @@ typedef struct __attribute__((packed)) {
     uint32_t type;
     uint32_t size;
     uint64_t framebuffer_addr;
-    uint32_t framebufferMB_TAG_BOOT_DEVICE_pitch;
+    uint32_t framebuffer_pitch;
     uint32_t framebuffer_width;
     uint32_t framebuffer_height;
     uint8_t framebuffer_bpp;

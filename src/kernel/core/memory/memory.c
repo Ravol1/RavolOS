@@ -131,17 +131,6 @@ void* malloc(size_t bytes){
     
 }
 
-void* memcpy(void* dest, void* src, size_t bytes){   
-    uint8_t* end = (uint8_t*)src + bytes;
-
-    for(uint8_t* op = (uint8_t*)src, *dp = (uint8_t*)dest; 
-        op < end; ++op, ++dp){
-        
-        *dp = *op;
-    }
-    
-    return dest;
-}
 
 void free(void* ptr){
     memory_header_t* header = (memory_header_t*)ptr - sizeof(memory_header_t);

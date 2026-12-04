@@ -1,6 +1,7 @@
 #include "disk.h"
 
-#include "core/memory/memory.h"
+#include <string.h>
+
 #include "drivers/storage/ata/ata.h"
 #include "drivers/storage/ata/ata_defs.h"
 

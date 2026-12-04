@@ -1,5 +1,6 @@
 #include <stdint.h>
-#include "core/memory/memory.h"
+#include <string.h>
+
 #include "core/panic.h"
 #include "tss.h"
 

@@ -105,3 +105,30 @@ char* strstr(const char *string1, const char *string2){
 }
 
 
+
+void* memcpy(void* dest, void* src, size_t bytes){
+    uint8_t* end = (uint8_t*)src + bytes;
+
+    for(uint8_t* op = (uint8_t*)src, *dp = (uint8_t*)dest;
+        op < end; ++op, ++dp){
+
+        *dp = *op;
+        }
+
+    return dest;
+}
+
+
+
+void* memset(void* dest, int c, size_t count){
+    uint8_t byte = (uint8_t)c;
+    uint8_t* ptr = (uint8_t*)dest;
+
+    for(size_t i = 0; i < count; ++i){
+        ptr[i] = byte;
+    }
+
+    return dest;
+}
+
+
