@@ -1,5 +1,5 @@
 [bits 32]
-[extern main]
+[extern kmain]
 [global _start]
 
 extern _stack_top
@@ -42,7 +42,7 @@ _start:
 
     push [multiboot_info]
     push [multiboot_magic]
-    call main
+    call kmain
 
     add esp, 8
 

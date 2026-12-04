@@ -31,9 +31,7 @@ void init(){
 extern int main(uint32_t magic, uint8_t* mbi){
     video_init();
 
-    if(!mb2_is_magic(magic)){
-        kprintf("No multiboot2 detected");
-    }
+extern int kmain(uint32_t magic, uint8_t* mbi){
 
     mem_init_status status = mem_init(mbi);
 
