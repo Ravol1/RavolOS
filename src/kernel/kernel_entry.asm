@@ -6,18 +6,25 @@ extern _stack_top
 extern gdt_init
 
 section .multiboot
-align 8
-header_start:
-    dd 0xE85250D6                   ; magic
-    dd 0                            ; architecture (0 = i386)
-    dd header_start - header_end    ; total_length (header + checksum = 16 byte)
-    dd -(0xE85250D6 + 0 + (header_start - header_end))       ; checksum
 
+MB2_MAGIC       equ 0xE85250D6
+MB2_ARCH_I386   equ 0
+
+
+align 8
+mb2_header_start:
+    dd MB2_MAGIC
+    dd MB2_ARCH_I386
+    dd header_end - header_start                                    ; header_length             
+    dd -(MB2_MAGIC + MB2_ARCH_I386 + (header_end - header_start))   ; checksum (magic + architecture + header_length + checksum = 0)
+
+
+    ; End tag
     align 8
     dd 0    ; type (0 = end tag)
     dd 0    ; flags
     dd 8    ; size
-header_end:
+mb2_header_end:
 
 
 
