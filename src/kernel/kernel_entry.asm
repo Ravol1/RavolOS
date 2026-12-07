@@ -7,16 +7,18 @@ extern gdt_init
 
 section .multiboot
 
+
 MB2_MAGIC       equ 0xE85250D6
 MB2_ARCH_I386   equ 0
 
+MB2_HEADER_LEN equ mb2_header_end - mb2_header_start
 
 align 8
 mb2_header_start:
     dd MB2_MAGIC
     dd MB2_ARCH_I386
-    dd header_end - header_start                                    ; header_length             
-    dd -(MB2_MAGIC + MB2_ARCH_I386 + (header_end - header_start))   ; checksum (magic + architecture + header_length + checksum = 0)
+    dd MB2_HEADER_LEN                                   ; header length
+    dd -(MB2_MAGIC + MB2_ARCH_I386 + MB2_HEADER_LEN)    ; checksum (magic + architecture + header_length + checksum = 0)
 
 
     ; End tag
