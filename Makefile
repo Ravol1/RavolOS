@@ -2,13 +2,13 @@ PREFIX = i386-elf-
 CC = $(PREFIX)gcc
 AS = nasm
 LD = $(PREFIX)ld
-AR = ar
+AR = $(PREFIX)ar
 
 KERNEL_BIN ?= kernel.bin
 
 BUILD_DIR = obj
 
-CFLAGS  = -m32 -ffreestanding -g -c -Wno-write-strings -Isrc/kernel -Isrc/lib
+CFLAGS  = -std=gnu11 -march=i386 -ffreestanding -g -c -Wno-write-strings -Isrc/kernel -Isrc/lib
 ASFLAGS = -f elf32
 LDFLAGS = -m elf_i386 -T linker.ld 
 
