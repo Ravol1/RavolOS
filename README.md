@@ -2,11 +2,6 @@
 
 RavolOS is a hobby operating system designed to learn and experiment with low-level programming, built from scratch with a custom kernel and bootloader support.
 
-## Features
-
-- Multiboot2 support 
-- Makefile-based build system
-- Automated build and run scripts
 
 ## Requirements
 Before building RavolOS, ensure you have the following dependencies installed:
