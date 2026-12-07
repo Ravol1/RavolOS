@@ -9,6 +9,6 @@ typedef struct {
 
 
 void IRQ_print(uint8_t irq);
-void interrupt_handler(registers_t *reg);
-void exception_handler(registers_t *reg);
-void irq_handler(registers_t *reg);
+void interrupt_handler(const registers_t *reg);
+void exception_handler(const registers_t *reg);
+void irq_handler(const registers_t *reg);

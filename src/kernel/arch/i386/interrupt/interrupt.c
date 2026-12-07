@@ -20,11 +20,11 @@ void exception_handler(registers_t *reg){
 }
 
 
-void interrupt_generic(registers_t *reg){
+void interrupt_generic(const registers_t *reg){
     kprintf("Interrupt %u called\n", reg->int_no);
 }
 
-void irq_handler(registers_t *reg){
+void irq_handler(const registers_t *reg){
     uint32_t int_no = reg->int_no;
 
     switch(int_no){
@@ -49,7 +49,7 @@ void irq_handler(registers_t *reg){
         PIC_sendEOI(int_no - 32);
 }
 
-void user_handler(registers_t *reg)
+void user_handler(const registers_t *reg)
 {
     uint32_t int_no = reg->int_no;
 
@@ -76,8 +76,7 @@ void user_handler(registers_t *reg)
         }
 }
 
-void interrupt_handler(registers_t *reg){
-    
+void interrupt_handler(const registers_t *reg){
     uint32_t int_no = reg->int_no;
     
     if(int_no < 32){
