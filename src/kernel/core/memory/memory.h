@@ -7,7 +7,7 @@
 
 extern char _kernel_start[];
 extern char _kernel_end[];
-#define KERNEP_LENGTH (_kernel_start - _kernel_end)
+#define KERNEL_LENGTH (_kernel_start - _kernel_end)
 
 extern char _code_start[];
 extern char _code_end[];

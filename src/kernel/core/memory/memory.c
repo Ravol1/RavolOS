@@ -144,58 +144,6 @@ void free(void* ptr){
     }
 }
 
-void* realloc(void* data, size_t bytes){
-    if(!mem_initialized){
-        return nullptr;
-    }
-
-    if(data == nullptr){
-        return malloc(bytes);
-    }
-
-    if(bytes == 0){
-        free(data);
-        return nullptr;
-    }
-
-
-    memory_header_t* header = (memory_header_t*)data - sizeof(memory_header_t);
-    size_t origial_blocks = header->blocks;
-
-
-    size_t req_blocks = (bytes + sizeof(memory_header_t))/BLOCK_SIZE;
-
-    if((bytes + sizeof(memory_header_t))%BLOCK_SIZE != 0){
-        req_blocks++;
-    }
-
-    void* out = malloc(bytes);
-
-    size_t copy_size = 0;
-
-    if(req_blocks < origial_blocks){
-        copy_size = bytes;
-    }
-
-    else{
-        copy_size = origial_blocks*BLOCK_SIZE - sizeof(memory_header_t);
-    }
-
-
-    memcpy(out, data, copy_size);
-
-    free(data);
-    return out;
-}
-
-void* memset(void* ptr, uint8_t value, size_t count){
-    void* ret = ptr;
-
-    for(; ptr < (void*)((size_t)ret + count); ptr++)
-        *((char*)ptr) = value;
-
-    return ret;
-}
 
 
 mem_init_status mem_init(uint8_t* mbi) {
