@@ -3,6 +3,11 @@
 
 #include <stdint.h>
 
+
+#define COM1 0x3F8
+
+
+
 extern uint8_t inb(uint16_t port);
 extern void outb(uint16_t port, int8_t value);
 
@@ -16,6 +21,11 @@ static inline void io_wait(void){
     outb(0x80, 0);
 }
 
-void init_io();
+
+void serial_write(char* str);
+void serial_putc(char c);
+
+
+void io_init();
 
 #endif
