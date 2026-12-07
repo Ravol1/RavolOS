@@ -1,6 +1,5 @@
-#pragma once
-
-#pragma once
+#ifndef STDINT_H
+#define STDINT_H
 
 #ifdef __INT8_TYPE__
     typedef __INT8_TYPE__ int8_t;
@@ -34,3 +33,13 @@
     typedef unsigned long long uint64_t;
 #endif
 
+#if defined(__UINTPTR_TYPE__)
+typedef __UINTPTR_TYPE__ uintptr_t;
+#elif defined(__x86_64__) || defined(__aarch64__)
+typedef unsigned long long uintptr_t;
+#else
+typedef unsigned long uintptr_t;
+#endif
+
+
+#endif
