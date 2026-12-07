@@ -34,5 +34,7 @@ void kernel_panic_handler(){
 
     kprintf("\n\nReboot is the only option.\n");
 
+
+
     while(1) asm volatile("hlt");
 }

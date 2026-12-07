@@ -24,7 +24,7 @@ typedef struct disk_caps {
 } disk_caps_t;
 
 
-typedef struct disk disk_t; // Forward declration because the compiler is a bitch
+typedef struct disk disk_t; // Forward declaration because the compiler is a bitch
 
 
 typedef struct disk_operations {

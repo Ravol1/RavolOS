@@ -15,6 +15,7 @@ int strcmp(const char* s1, const char* s2);
  * - It sits here only because it works sometimes, and I lack the courage to delete it.
  */
 char* strtok(char *str, const char *delim);
+
 char* strcpy(char* dest, const char* src);
 char* strstr(const char *string1, const char *string2);
 

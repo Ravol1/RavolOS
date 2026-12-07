@@ -4,6 +4,7 @@
 static char *saved_pos_strtok;
 
 
+
 size_t len_str(char* str){
     unsigned int len = 0;
 

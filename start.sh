@@ -4,7 +4,7 @@
 MKDISK=false
 
 while getopts "m" f; do
-    case $f in    
+    case $f in
         m)
             MKDISK=true
         ;;
