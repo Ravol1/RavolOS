@@ -20,6 +20,14 @@ mb2_header_start:
     dd MB2_HEADER_LEN                                   ; header length
     dd -(MB2_MAGIC + MB2_ARCH_I386 + MB2_HEADER_LEN)    ; checksum (magic + architecture + header_length + checksum = 0)
 
+    ; Framebuffer tag
+    align 8
+    dw 5    ; type (5 = framebuffer)
+    dw 0    ; flags
+    dd 20   ; tag size (20 bytes)
+    dd 1024 ; width
+    dd 768  ; height
+    dd 32   ; depth (number of bits per pixel)
 
     ; End tag
     align 8
