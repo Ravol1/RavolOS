@@ -1,12 +1,15 @@
 #pragma once
 
 #include <stdint.h>
-#include <stdbool.h>
+
+#include "drivers/video/text_mode_info.h"
+
+
 
 #define VIDEO_MEMORY_START (0xB8000)
 #define SCREEN_HEIGHT 25
-#define SCREEN_LENGTH 80
-#define SCREEN_SIZE (SCREEN_HEIGHT*SCREEN_LENGTH)
+#define SCREEN_WIDTH 80
+#define SCREEN_SIZE (SCREEN_HEIGHT*SCREEN_WIDTH)
 #define VIDEO_MEMORY_SIZE (2*SCREEN_SIZE)
 #define VIDEO_MEMORY_LIMIT (VIDEO_MEMORY_START + VIDEO_MEMORY_SIZE)
 
@@ -17,21 +20,13 @@
 
 
 
-extern uint16_t cursor_position;
-extern uint8_t video_mode;
+void vga_set_fore_color(uint32_t color);
+void vga_set_back_color(uint32_t color);
 
-enum Video_Modes {
-    WHITE_BLACK     =   0x0F,
-    LIGHTGRAY_BLAK  =   0x07,
-    WHITE_BLUE      =   0x1F,
-    LIGHTGRAY_BLUE  =   0x17,
-    GREEN_BLACK     =   0x02,
-    LIGHTGREEN_BLAK =   0x0A
+void vga_scroll(void);
+void vga_move_cursor(unsigned int x, unsigned int y);
 
-};  
-
-void vga_putchar(char cahracter);
+void vga_putc(unsigned char character, unsigned int x, unsigned int y, uint32_t fg, uint32_t bg);
 void vga_clear_screen();
-void vga_erase(uint16_t pos, bool update_cursor);
 
-void vga_init();
+text_buffer_info_t* vga_init();
