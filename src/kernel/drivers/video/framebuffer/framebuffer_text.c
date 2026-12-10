@@ -200,6 +200,9 @@ void fb_text_putc(unsigned char c, unsigned int x, unsigned int y, uint32_t fg, 
  */
 text_buffer_info_t* fb_text_init(const fb_info_t* fb_info){
     if(initialized) return &this_info;
+    if (fb_info == NULL) return NULL;
+    if (fb_info->status != FB_INIT_OK) return NULL;
+
 
     this_info.width = fb_info->width / FONT_WIDTH;
     this_info.height = fb_info->height / (FONT_HEIGHT + Y_PADDING);

@@ -7,10 +7,7 @@
 #include "drivers/video/vga/vga.h"
 #include "drivers/video/framebuffer/framebuffer_text.h"
 #include "drivers/video/tty/tty.h"
-#include "drivers/io/io.h"
 
-
-#define VIDEO_MODE VIDEO_MODE_FRAMEBUFFER
 
 
 static bool initialized = false;
@@ -165,35 +162,66 @@ void set_video_mode(video_mode_t mode){
 
 
 
-void video_init(fb_info_t* fb_info){
-    text_buffer_info_t* buffer_info;
+static text_buffer_info_t* init_vga_text_layer() {
+    text_buffer_info_t* buffer_info = vga_init();
 
-    switch (VIDEO_MODE)
+    if (buffer_info != NULL)
+        current_text_ops = &vga_ops;
+
+    return buffer_info;
+}
+
+
+static text_buffer_info_t* init_fb_text_layer(const fb_info_t* fb_info) {
+    text_buffer_info_t* buffer_info = fb_text_init(fb_info);
+
+    if (buffer_info != NULL)
+        current_text_ops = &fb_text_osp;
+
+    return buffer_info;
+}
+
+
+
+video_init_status_t video_init(video_mode_t video_mode, const fb_info_t* fb_info){
+    text_buffer_info_t* buffer_info = 0;
+    bool vga_fallback = false;
+
+    switch (video_mode)
     {
     case VIDEO_MODE_VGA:
-        buffer_info = vga_init();
-        if (buffer_info == NULL) return;
+        buffer_info = init_vga_text_layer();
+        if (buffer_info == NULL) return VIDEO_INIT_TEXT_LAYER_FAILED;
 
-        current_text_ops = &vga_ops;
         break;
     
     case VIDEO_MODE_FRAMEBUFFER:
-        if(fb_info == NULL) return;
+        buffer_info = init_fb_text_layer(fb_info);
+        if (buffer_info == NULL) {
+            buffer_info = init_vga_text_layer();
 
-        buffer_info = fb_text_init(fb_info);
-        if (buffer_info == NULL) return;
+            if (buffer_info == NULL) return VIDEO_INIT_TEXT_LAYER_FAILED;
 
-        current_text_ops = &fb_text_osp;
+            vga_fallback = true;
+        }
+
         break;
 
+
     default:
-        return;
+        return VIDEO_INIT_UNSUPPORTED_MODE;
+        break;
     }
 
 
     tty = new_tty(buffer_info->width, buffer_info->height, current_text_ops);
-    if (tty == NULL) return;
+    if (tty == NULL) return VIDEO_INIT_TTY_FAILED;
 
     activate_tty(tty->index);
     initialized = true;
+
+    if (vga_fallback)
+        return VIDEO_INIT_VGA_FALLBACK;
+
+    return VIDEO_INIT_OK;
 }

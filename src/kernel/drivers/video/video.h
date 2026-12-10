@@ -26,7 +26,14 @@ typedef enum {
     VIDEO_MODE_FRAMEBUFFER
 } video_mode_t;
 
+typedef enum {
+    VIDEO_INIT_OK = 0,
+    VIDEO_INIT_TTY_FAILED = -1,
+    VIDEO_INIT_UNSUPPORTED_MODE = -2,
+    VIDEO_INIT_TEXT_LAYER_FAILED = -3,
+    VIDEO_INIT_VGA_FALLBACK = -4,
 
+} video_init_status_t;
 
 
 void kprintf(const char* fmt, ...);
@@ -35,7 +42,7 @@ void clear_screen(void);
 
 void set_video_mode(video_mode_t mode);
 
-void video_init(fb_info_t* fb_info);
+video_init_status_t video_init(video_mode_t video_mode, const fb_info_t* fb_info);
 
 
 #endif

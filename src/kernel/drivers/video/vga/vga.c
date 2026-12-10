@@ -9,6 +9,8 @@ volatile uint16_t* video_memory = (volatile uint16_t*)VIDEO_MEMORY_START;
 
 static text_buffer_info_t this_info;
 
+
+
 uint8_t rgb_to_vga_fore(uint32_t RGB) {
     uint8_t B = RGB & 0xFF;
     uint8_t G = (RGB >> 8) & 0xFF;
