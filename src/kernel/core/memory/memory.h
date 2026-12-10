@@ -1,4 +1,7 @@
-#include <stdint.h>
+#ifndef MEMORY_H
+#define MEMORY_H
+
+
 #include <stddef.h>
 
 
@@ -55,3 +58,6 @@ void free(void* ptr);
 
 
 mem_init_status mem_init();
+
+
+#endif
